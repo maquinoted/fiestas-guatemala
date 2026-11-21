@@ -87,6 +87,7 @@ const filenameWithExt = p.imagen_url ? p.imagen_url.split('/').pop() : null;
 const proxyImageUrl = filenameWithExt ? `${siteBase}/api/image/${filenameWithExt}` : `${siteBase}/placeholder.jpg`;
 
 const ubicacion = [...new Set([p.municipio, p.departamento].filter(Boolean))].join(', ');
+const direccionProveedor = String(p.direccion ?? '').trim();
 const zona = p.municipio || p.departamento;
 const tituloSEO = zona && !p.nombre.toLowerCase().includes(zona.toLowerCase()) ? `${p.nombre} en ${zona}` : p.nombre;
 const descripcionOriginal = (p.descripcion || '').trim();
@@ -96,7 +97,7 @@ const descripcionMeta = descripcionOriginal.toLowerCase().startsWith(p.nombre.to
 const metaSource = [tituloSEO + ':', descripcionMeta, p.eventos_atendidos, p.servicios_incluidos].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
 const metaDesc = (metaSource || `Consulta disponibilidad y solicita una cotización a ${tituloSEO}.`).slice(0, 155).replace(/\s+\S*$/, '').trim();
 const textoWA = encodeURIComponent(`Hola ${p.nombre}, vi tu perfil en FiestasGuatemala.com y me interesa cotizar para un evento.`);
-const partesDestino = [p.direccion || p.nombre, p.municipio, p.departamento, 'Guatemala'].filter(Boolean);
+const partesDestino = [direccionProveedor || p.nombre, p.municipio, p.departamento, 'Guatemala'].filter(Boolean);
 const destinoRuta = partesDestino.filter((parte, index) =>
   partesDestino.findIndex((candidato) => candidato.toLowerCase() === parte.toLowerCase()) === index
   && (index === 0 || !partesDestino[0].toLowerCase().includes(parte.toLowerCase()))
@@ -115,7 +116,7 @@ const schemaMarkup = [
     "telephone": plan.direct ? p.telefono || undefined : undefined,
     "email": p.email || undefined,
     "sameAs": [p.instagram_url, p.tiktok_url].filter(Boolean),
-    "address": { "@type": "PostalAddress", "streetAddress": p.direccion || undefined, "addressLocality": p.municipio || undefined, "addressRegion": p.departamento || undefined, "addressCountry": "GT" },
+    "address": { "@type": "PostalAddress", "streetAddress": direccionProveedor || undefined, "addressLocality": p.municipio || undefined, "addressRegion": p.departamento || undefined, "addressCountry": "GT" },
     "areaServed": [p.municipio, p.departamento].filter(Boolean),
     "additionalProperty": [
       p.eventos_atendidos && { "@type": "PropertyValue", "name": "Eventos que atiende", "value": p.eventos_atendidos },
@@ -183,7 +184,7 @@ const schemaMarkup = [
               <p class="text-[9px] font-black uppercase tracking-[0.2em] text-[#705930]">
                 📍 {p.municipio}, {p.departamento}
               </p>
-              {p.direccion && <p class="text-sm text-gray-500">Dirección: {p.direccion}</p>}
+              {direccionProveedor && <p class="text-sm text-gray-500">Dirección: {direccionProveedor}</p>}
               <p class="text-lg md:text-xl font-sans font-medium text-[#243447] leading-snug">
                 {p.descripcion}
               </p>
@@ -216,9 +217,11 @@ const schemaMarkup = [
               <a href={`/cuenta?guardar=${p.id}`} class="flex min-h-10 min-w-0 flex-1 basis-[calc(50%-0.25rem)] items-center lg:basis-0 justify-center gap-1 rounded-xl border border-[#243447]/20 bg-white px-2 py-3 text-center text-xs font-bold text-[#243447] hover:bg-[#f5f4f1]">
                 <span aria-hidden="true" class="text-lg leading-none">♡</span><span class="truncate">Guardar favorito</span>
               </a>
-              <a href={`https://waze.com/ul?q=${encodeURIComponent(destinoRuta)}&navigate=yes`} target="_blank" rel="noopener noreferrer" data-provider-action="waze" data-provider-id={p.id} class="flex min-h-10 min-w-0 flex-1 basis-[calc(50%-0.25rem)] items-center lg:basis-0 justify-center gap-1 rounded-xl border border-[#243447]/20 bg-white px-2 py-3 text-center text-xs font-bold text-[#243447] hover:bg-[#f5f4f1]">
-                <span aria-hidden="true">➤</span><span class="truncate">Llegar con Waze</span>
-              </a>
+              {direccionProveedor && (
+                <a href={`https://waze.com/ul?q=${encodeURIComponent(destinoRuta)}&navigate=yes`} target="_blank" rel="noopener noreferrer" data-provider-action="waze" data-provider-id={p.id} class="flex min-h-10 min-w-0 flex-1 basis-[calc(50%-0.25rem)] items-center lg:basis-0 justify-center gap-1 rounded-xl border border-[#243447]/20 bg-white px-2 py-3 text-center text-xs font-bold text-[#243447] hover:bg-[#f5f4f1]">
+                  <span aria-hidden="true">➤</span><span class="truncate">Llegar con Waze</span>
+                </a>
+              )}
             </nav>
 
 
