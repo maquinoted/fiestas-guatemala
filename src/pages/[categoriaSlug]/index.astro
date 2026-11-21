@@ -8,6 +8,7 @@ import { ensureProviderApplicationSchema } from '../../lib/provider-applications
 import { departamentos } from '../../lib/departamentos';
 
 const { categoriaSlug } = Astro.params;
+if (categoriaSlug === 'fincas') return Astro.redirect('/jardines-eventos-guatemala', 301);
 await ensureProviderApplicationSchema();
 const { rows: categoryRows } = await sql`SELECT slug, nombre, descripcion FROM categorias WHERE slug = ${categoriaSlug} LIMIT 1`;
 const category = categoryRows[0];
@@ -30,7 +31,7 @@ let todasLasCategorias = [];
 try {
   const resProv = await sql`SELECT * FROM proveedores WHERE categoria_slug ILIKE ${categoriaSlug} AND activo = true ORDER BY es_premium DESC, nombre ASC`;
   proveedores = resProv.rows || [];
-  const resTodas = await sql`SELECT nombre, slug FROM categorias ORDER BY nombre ASC`;
+  const resTodas = await sql`SELECT nombre, slug FROM categorias WHERE slug <> 'fincas' ORDER BY nombre ASC`;
   todasLasCategorias = resTodas.rows || [];
 } catch (e) { console.error(e); }
 

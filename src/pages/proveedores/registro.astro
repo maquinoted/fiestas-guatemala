@@ -8,7 +8,7 @@ import { createProviderEmailToken, ensureProviderApplicationSchema, hmacVerifica
 
 await ensureProviderApplicationSchema();
 const [{ rows: categories }, { rows: departments }, { rows: municipalities }] = await Promise.all([
-  sql`SELECT slug, nombre FROM categorias ORDER BY nombre ASC`,
+  sql`SELECT slug, nombre FROM categorias WHERE slug <> 'fincas' ORDER BY nombre ASC`,
   sql`SELECT id, nombre FROM departamentos ORDER BY nombre ASC`,
   sql`SELECT nombre, departamento_id FROM municipios ORDER BY nombre ASC`,
 ]);

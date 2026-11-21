@@ -26,7 +26,7 @@ try {
         AND translate(lower(trim(coalesce(p.departamento, ''))), 'áéíóúüñ', 'aeiouun') = ${normalizado}
       ORDER BY p.es_premium DESC, p.verificado DESC, p.nombre ASC
     `,
-    sql`SELECT nombre, slug FROM categorias ORDER BY nombre ASC`
+    sql`SELECT nombre, slug FROM categorias WHERE slug <> 'fincas' ORDER BY nombre ASC`
   ]);
   proveedores = proveedoresRows || [];
   categorias = categoriasRows || [];

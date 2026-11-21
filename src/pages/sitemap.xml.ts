@@ -3,7 +3,7 @@ import { departamentos } from '../lib/departamentos';
 
 export async function GET() {
   // 1. Consultamos categorías y SOLO proveedores activos
-  const { rows: categorias } = await sql`SELECT slug FROM categorias ORDER BY slug`;
+  const { rows: categorias } = await sql`SELECT slug FROM categorias WHERE slug <> 'fincas' ORDER BY slug`;
   const { rows: proveedores } = await sql`SELECT p.slug, p.categoria_slug FROM proveedores p JOIN categorias c ON c.slug = p.categoria_slug WHERE p.activo = true ORDER BY p.categoria_slug, p.slug`;
 
   const siteBase = 'https://fiestasguatemala.com';
