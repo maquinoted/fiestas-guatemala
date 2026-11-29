@@ -26,6 +26,7 @@ const siteBase = 'https://fiestasguatemala.com';
 const pageTitle = title.toLocaleLowerCase('es').includes(siteName.toLocaleLowerCase('es')) ? title : `${title} | ${siteName}`;
 const isNoindex = noindex || Astro.url.pathname.startsWith('/sys-config-gt') || Astro.url.pathname.startsWith('/api/') || Astro.url.pathname.startsWith('/search') || Astro.url.pathname === '/404';
 const canonicalUrl = `${siteBase}${Astro.url.pathname}`;
+const measurePage = import.meta.env.PROD && !isNoindex && Astro.url.origin === siteBase;
 ---
 
 <!doctype html>
@@ -49,6 +50,21 @@ const canonicalUrl = `${siteBase}${Astro.url.pathname}`;
 		{ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
 		{!isNoindex && <link rel="canonical" href={canonicalUrl} />}
 		<link rel="icon" type="image/png" href="/favicon.png" />
+		{measurePage && (
+			<>
+				<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-3QTD3X1XV7"></script>
+				<script is:inline>
+					window.dataLayer = window.dataLayer || [];
+					function gtag() { window.dataLayer.push(arguments); }
+					gtag('js', new Date());
+					gtag('config', 'G-3QTD3X1XV7', {
+						allow_google_signals: false,
+						allow_ad_personalization_signals: false,
+						page_location: window.location.origin + window.location.pathname
+					});
+				</script>
+			</>
+		)}
 		<slot name="head" />
 	</head>
 	<body class="bg-[#f0efec] text-[#243447] min-h-screen font-sans antialiased">
