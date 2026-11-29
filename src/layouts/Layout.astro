@@ -26,7 +26,7 @@ const siteBase = 'https://fiestasguatemala.com';
 const pageTitle = title.toLocaleLowerCase('es').includes(siteName.toLocaleLowerCase('es')) ? title : `${title} | ${siteName}`;
 const isNoindex = noindex || Astro.url.pathname.startsWith('/sys-config-gt') || Astro.url.pathname.startsWith('/api/') || Astro.url.pathname.startsWith('/search') || Astro.url.pathname === '/404';
 const canonicalUrl = `${siteBase}${Astro.url.pathname}`;
-const measurePage = import.meta.env.PROD && !isNoindex && Astro.url.origin === siteBase;
+const measurePage = import.meta.env.PROD && !isNoindex;
 ---
 
 <!doctype html>
@@ -52,16 +52,21 @@ const measurePage = import.meta.env.PROD && !isNoindex && Astro.url.origin === s
 		<link rel="icon" type="image/png" href="/favicon.png" />
 		{measurePage && (
 			<>
-				<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-3QTD3X1XV7"></script>
 				<script is:inline>
-					window.dataLayer = window.dataLayer || [];
-					function gtag() { window.dataLayer.push(arguments); }
-					gtag('js', new Date());
-					gtag('config', 'G-3QTD3X1XV7', {
-						allow_google_signals: false,
-						allow_ad_personalization_signals: false,
-						page_location: window.location.origin + window.location.pathname
-					});
+					if (window.location.hostname === 'fiestasguatemala.com') {
+						window.dataLayer = window.dataLayer || [];
+						const gtag = function () { window.dataLayer.push(arguments); };
+						gtag('js', new Date());
+						gtag('config', 'G-3QTD3X1XV7', {
+							allow_google_signals: false,
+							allow_ad_personalization_signals: false,
+							page_location: window.location.origin + window.location.pathname
+						});
+						const tag = document.createElement('script');
+						tag.async = true;
+						tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-3QTD3X1XV7';
+						document.head.appendChild(tag);
+					}
 				</script>
 			</>
 		)}
