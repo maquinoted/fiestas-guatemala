@@ -66,6 +66,17 @@ const measurePage = import.meta.env.PROD && !isNoindex;
 						tag.async = true;
 						tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-3QTD3X1XV7';
 						document.head.appendChild(tag);
+
+						document.addEventListener('click', (event) => {
+							const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+							if (!(link instanceof HTMLAnchorElement)) return;
+							const target = new URL(link.href, window.location.href);
+							if (target.protocol === 'tel:') {
+								gtag('event', 'contact_call');
+							} else if (target.protocol === 'https:' && ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(target.hostname)) {
+								gtag('event', 'contact_whatsapp');
+							}
+						});
 					}
 				</script>
 			</>
