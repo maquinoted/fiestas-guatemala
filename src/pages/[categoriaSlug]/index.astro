@@ -44,8 +44,120 @@ const ubicacionesPopulares = [...new Map(
 ).values()].slice(0, 6);
 
 const siteBase = 'https://fiestasguatemala.com';
-const titleSEO = nombreCapitalizado + ' en Guatemala | Proveedores para eventos';
-const descriptionSEO = category?.descripcion?.trim() || ('Explora ' + proveedores.length + ' proveedores activos de ' + nombreLimpio + ' en Guatemala. Consulta perfiles, zonas de servicio y opciones para cotizar.');
+const categorySEOByName = {
+  'jardines para eventos': {
+    title: 'Jardines para eventos en Guatemala | FiestasGuatemala.com',
+    description: 'Encuentra jardines para eventos en Guatemala. Compara ubicación, espacios y servicios para bodas, cumpleaños y celebraciones.',
+    intro: 'Explora jardines para eventos en Guatemala y contacta directamente a los proveedores para consultar fechas, espacios y servicios disponibles. Compara la ubicación y las características de cada lugar antes de elegir.',
+    heading: 'Cómo elegir un jardín para tu evento',
+    body: 'Antes de reservar, confirma la capacidad para el tipo de montaje que necesitas, qué áreas estarán disponibles y si el lugar incluye mobiliario, parqueo, iluminación o apoyo durante el evento. Pregunta también por horarios, costos adicionales y condiciones para cambiar la fecha.',
+    faqs: [
+      ['¿Qué debo preguntar antes de reservar un jardín para eventos?', 'Confirma capacidad, áreas incluidas, horarios, mobiliario, parqueo, costos adicionales y condiciones de reserva.'],
+      ['¿Cómo comparo jardines para eventos en Guatemala?', 'Compara ubicación, espacios disponibles, servicios incluidos y facilidad de acceso para tus invitados. Solicita una cotización para la fecha y el montaje que necesitas.'],
+      ['¿Puedo encontrar jardines para distintos tipos de celebraciones?', 'Revisa las fichas y consulta directamente si el lugar se adapta a bodas, cumpleaños, reuniones familiares u otro tipo de evento.']
+    ]
+  },
+  'salones para eventos': {
+    title: 'Salones para eventos en Guatemala | FiestasGuatemala.com',
+    description: 'Compara salones para eventos en Guatemala por ubicación, capacidad y servicios. Consulta disponibilidad para tu celebración o evento empresarial.',
+    intro: 'Encuentra salones para eventos en Guatemala y revisa las opciones para celebraciones sociales, reuniones familiares y actividades empresariales. Contacta cada lugar para confirmar disponibilidad, capacidad y qué incluye su servicio.',
+    heading: 'Qué revisar al cotizar un salón para eventos',
+    body: 'Pregunta por capacidad según el montaje, mobiliario incluido, parqueo, horario de uso, alimentación, equipo audiovisual y cargos por tiempo adicional. Para comparar propuestas, solicita el precio total y las condiciones de reserva por escrito.',
+    faqs: [
+      ['¿Qué información necesito para cotizar un salón?', 'Indica fecha, horario, cantidad aproximada de invitados y tipo de evento. Así el proveedor puede confirmar disponibilidad y recomendar el espacio adecuado.'],
+      ['¿Qué servicios puede incluir un salón para eventos?', 'Los servicios varían por lugar. Consulta si incluye mobiliario, mantelería, parqueo, alimentación, sonido, decoración o personal de apoyo.'],
+      ['¿Con cuánta anticipación debo reservar?', 'Depende de la fecha y del lugar. Consulta cuanto antes, especialmente si necesitas un fin de semana o una temporada con alta demanda.']
+    ]
+  },
+  'banquetes y catering': {
+    title: 'Banquetes y catering en Guatemala | FiestasGuatemala.com',
+    description: 'Encuentra banquetes y catering para eventos en Guatemala. Compara propuestas, menús y servicios para reuniones y celebraciones.',
+    intro: 'Encuentra proveedores de banquetes y catering en Guatemala para reuniones, celebraciones familiares y eventos empresariales. Revisa sus perfiles y consulta menús, cobertura, cantidades mínimas y opciones de servicio.',
+    heading: 'Cómo comparar servicios de banquetes y catering',
+    body: 'Al solicitar una propuesta, comparte la fecha, ubicación, cantidad de invitados y tipo de evento. Confirma qué incluye el precio: alimentos, bebidas, montaje, personal de servicio, transporte y equipo. Pregunta por opciones de menú y restricciones alimentarias.',
+    faqs: [
+      ['¿Qué datos debo incluir al pedir una cotización de catering?', 'Indica la fecha, lugar, cantidad de personas, horario, tipo de evento y el estilo de menú que buscas.'],
+      ['¿El catering incluye montaje y personal?', 'Cada proveedor ofrece paquetes distintos. Confirma si la propuesta contempla montaje, vajilla, transporte y personal de servicio.'],
+      ['¿Puedo solicitar un menú personalizado?', 'Consulta directamente con el proveedor sobre ajustes al menú, opciones para dietas especiales y disponibilidad de degustación.']
+    ]
+  },
+  'mariachis': {
+    title: 'Mariachis en Guatemala | FiestasGuatemala.com',
+    description: 'Busca mariachis en Guatemala para serenatas, cumpleaños, bodas y celebraciones. Consulta repertorio, disponibilidad y cobertura.',
+    intro: 'Encuentra mariachis en Guatemala para serenatas y celebraciones. Revisa las fichas de los grupos y consulta repertorio, duración de la presentación, cobertura, disponibilidad y condiciones para reservar.',
+    heading: 'Qué confirmar al contratar un mariachi',
+    body: 'Comparte la fecha, ubicación y horario de la presentación. Pregunta cuántos músicos incluye el servicio, cuánto dura, qué repertorio pueden preparar, si hay costos de traslado y cómo se confirma la reserva.',
+    faqs: [
+      ['¿Qué debo indicar al pedir una cotización de mariachi?', 'Indica fecha, ubicación, hora aproximada, tipo de celebración y duración que deseas para la presentación.'],
+      ['¿Puedo solicitar canciones específicas?', 'Consulta con el grupo si puede preparar las canciones que tienes en mente y con cuánto tiempo de anticipación debes compartirlas.'],
+      ['¿Los mariachis cubren eventos fuera de la capital?', 'La cobertura depende de cada grupo. Confirma directamente el municipio y si aplica algún costo de traslado.']
+    ]
+  },
+  'pasteleria': {
+    title: 'Pastelería y pasteles para eventos en Guatemala | FiestasGuatemala.com',
+    description: 'Encuentra pastelerías en Guatemala para cumpleaños, bodas y eventos. Compara estilos, sabores, tamaños y opciones de entrega.',
+    intro: 'Descubre pastelerías en Guatemala para cumpleaños, bodas y otras celebraciones. Explora las fichas, consulta diseños, sabores y tamaños, y confirma con cada negocio el tiempo de elaboración y las opciones de entrega.',
+    heading: 'Cómo encargar un pastel para tu evento',
+    body: 'Comparte la fecha, cantidad de porciones, sabor y estilo que buscas. Confirma medidas, precio, anticipo, tiempo de elaboración, entrega o recogida y cualquier detalle personalizado antes de hacer el pedido.',
+    faqs: [
+      ['¿Con cuánto tiempo debo encargar un pastel?', 'El plazo depende del diseño y del calendario de cada pastelería. Consulta la disponibilidad en cuanto tengas definida la fecha.'],
+      ['¿Qué información ayuda a cotizar un pastel personalizado?', 'Indica cantidad de porciones, sabores, diseño de referencia, fecha y si necesitas entrega.'],
+      ['¿Las pastelerías ofrecen entrega para eventos?', 'Las opciones varían por negocio. Confirma cobertura, horario de entrega y cualquier costo adicional directamente con la pastelería.']
+    ]
+  },
+  'renta de inflables': {
+    title: 'Renta de inflables en Guatemala | FiestasGuatemala.com',
+    description: 'Compara proveedores de renta de inflables en Guatemala para fiestas y eventos. Consulta modelos, edades recomendadas y cobertura.',
+    intro: 'Encuentra proveedores de renta de inflables en Guatemala para fiestas infantiles, actividades familiares y eventos. Consulta cada ficha para conocer los juegos disponibles, las edades recomendadas, los requisitos de espacio y la cobertura.',
+    heading: 'Qué confirmar al rentar un inflable',
+    body: 'Antes de reservar, comparte la fecha, dirección y espacio disponible. Pregunta por medidas, edades y capacidad recomendadas, duración del servicio, instalación, supervisión, requisitos eléctricos y qué ocurre si el clima no permite usar el inflable.',
+    faqs: [
+      ['¿Qué medidas debo revisar antes de rentar un inflable?', 'Mide el espacio libre y confirma con el proveedor las dimensiones del inflable, el área de seguridad y la altura necesaria.'],
+      ['¿La renta incluye instalación?', 'Confirma si el proveedor incluye transporte, montaje, desmontaje y supervisión durante el tiempo contratado.'],
+      ['¿Qué debo preguntar sobre seguridad?', 'Consulta edades y capacidad recomendadas, reglas de uso, supervisión y condiciones del terreno para instalar el equipo.']
+    ]
+  },
+  'salones infantiles y ludotecas': {
+    title: 'Salones infantiles y ludotecas en Guatemala | FiestasGuatemala.com',
+    description: 'Encuentra salones infantiles y ludotecas en Guatemala para cumpleaños y fiestas. Compara juegos, paquetes, ubicación y servicios.',
+    intro: 'Explora salones infantiles y ludotecas en Guatemala para cumpleaños y celebraciones de niños. Revisa las opciones de juego y consulta paquetes, edades, capacidad, alimentos, decoración y servicios incluidos.',
+    heading: 'Cómo escoger un salón infantil o ludoteca',
+    body: 'Confirma qué edades pueden usar las áreas de juego, cuántos invitados puede recibir el lugar y qué incluye el paquete. Pregunta por supervisión, tiempos de uso, alimentos, decoración, parqueo y reglas para llevar proveedores externos.',
+    faqs: [
+      ['¿Qué debo revisar al visitar un salón infantil?', 'Observa las áreas de juego, accesos, limpieza, supervisión, baños y espacio para adultos. Confirma también los servicios incluidos.'],
+      ['¿Los paquetes incluyen comida y decoración?', 'Depende de cada negocio. Solicita el detalle del paquete y pregunta si puedes agregar servicios o llevar tus propios proveedores.'],
+      ['¿Cómo confirmo si el lugar es adecuado para la edad de los niños?', 'Pregunta qué juegos y áreas están disponibles para la edad de los asistentes y qué medidas de supervisión ofrece el establecimiento.']
+    ]
+  },
+  'shows infantiles y personajes': {
+    title: 'Shows infantiles y personajes en Guatemala | FiestasGuatemala.com',
+    description: 'Busca shows infantiles y personajes para fiestas en Guatemala. Compara actividades, duración, edades y disponibilidad.',
+    intro: 'Encuentra shows infantiles y personajes para fiestas en Guatemala. Revisa cada perfil y consulta qué actividades ofrece, para qué edades, cuánto dura la presentación y qué necesita el proveedor para realizarla.',
+    heading: 'Qué preguntar antes de contratar un show infantil',
+    body: 'Indica la edad de los niños, cantidad de invitados, lugar y horario. Confirma duración, actividades incluidas, espacio requerido, equipo de sonido, transporte y si el personaje o espectáculo necesita condiciones especiales.',
+    faqs: [
+      ['¿Qué datos necesita el proveedor para cotizar un show?', 'Comparte fecha, ubicación, horario, edades y cantidad aproximada de niños, además del tipo de actividad que buscas.'],
+      ['¿Cuánto dura un show infantil?', 'La duración depende del formato y del proveedor. Confirma el tiempo exacto y si incluye montaje, interacción o fotografías.'],
+      ['¿Los personajes pueden presentarse fuera de la Ciudad de Guatemala?', 'La cobertura depende de cada proveedor. Consulta el municipio y confirma si existe un cargo por traslado.']
+    ]
+  },
+  'fotografia profesional': {
+    title: 'Fotografía profesional para eventos en Guatemala | FiestasGuatemala.com',
+    description: 'Encuentra fotografía profesional para eventos en Guatemala. Compara estilos, cobertura y servicios para bodas y celebraciones.',
+    intro: 'Encuentra fotógrafos profesionales para bodas, cumpleaños, quince años, eventos corporativos y otras celebraciones en Guatemala. Revisa sus perfiles y consulta estilo, cobertura, disponibilidad, tiempos de entrega y qué incluye cada propuesta.',
+    heading: 'Cómo comparar fotógrafos para un evento',
+    body: 'Pide ejemplos de trabajos similares al evento que organizas. Confirma horas de cobertura, cantidad de profesionales, entrega de fotografías, edición, desplazamiento y plazo. Compara propuestas con el mismo horario y alcance.',
+    faqs: [
+      ['¿Qué debo incluir al pedir una cotización de fotografía?', 'Comparte fecha, lugar, horario, tipo de evento y los momentos que quieres cubrir. Indica si necesitas video, álbum o sesiones adicionales.'],
+      ['¿Cuándo recibiré las fotografías?', 'El plazo y formato de entrega varían por fotógrafo. Confirma la fecha estimada y cómo recibirás los archivos.'],
+      ['¿Cómo comparo paquetes de fotografía?', 'Compara horas de cobertura, equipo, cantidad de fotos entregadas, edición, video, traslados y servicios adicionales incluidos.']
+    ]
+  }
+};
+const categorySEO = categorySEOByName[normalizarTexto(category?.nombre || '')];
+const titleSEO = categorySEO?.title || (nombreCapitalizado + ' en Guatemala | Proveedores para eventos');
+const descriptionSEO = categorySEO?.description || category?.descripcion?.trim() || ('Explora ' + proveedores.length + ' proveedores activos de ' + nombreLimpio + ' en Guatemala. Consulta perfiles, zonas de servicio y opciones para cotizar.');
+const introSEO = categorySEO?.intro || category?.descripcion?.trim() || '';
 const schemaMarkup = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -63,10 +175,20 @@ const schemaMarkup = {
     }))
   }
 };
+const faqSchemaMarkup = categorySEO?.faqs?.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: categorySEO.faqs.map(([question, answer]) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer }
+  }))
+} : null;
 ---
 
 <Layout title={titleSEO} description={descriptionSEO}>
   <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} slot="head" />
+  {faqSchemaMarkup && <script type="application/ld+json" set:html={JSON.stringify(faqSchemaMarkup)} slot="head" />}
 
   <div class="bg-[#f0efec] min-h-screen font-sans text-[#243447]">
     <Header />
@@ -82,7 +204,7 @@ const schemaMarkup = {
         <h1 class="text-4xl md:text-6xl font-serif font-light text-[#243447] mb-4 leading-tight">
           {nombreCapitalizado} <span class="text-[#705930]">en Guatemala</span>
         </h1>
-        {category?.descripcion && <p class="max-w-3xl text-base leading-7 text-gray-600 mb-6">{category.descripcion}</p>}
+        {introSEO && <p class="max-w-3xl text-base leading-7 text-gray-600 mb-6">{introSEO}</p>}
         <div class="flex items-center gap-2 text-[10px] uppercase tracking-widest text-[#4b5563] font-bold mb-7">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
@@ -160,6 +282,21 @@ const schemaMarkup = {
           )
         })}
       </div>
+
+      {categorySEO && (
+        <section class="mb-20 rounded-3xl border border-[#8b7355]/15 bg-white p-6 shadow-sm md:p-9" aria-labelledby="category-seo-heading">
+          <h2 id="category-seo-heading" class="mb-4 font-serif text-2xl text-[#243447] md:text-3xl">{categorySEO.heading}</h2>
+          <p class="max-w-4xl text-base leading-7 text-gray-600">{categorySEO.body}</p>
+          <div class="mt-7 grid gap-3 md:grid-cols-2">
+            {categorySEO.faqs.map(([question, answer]) => (
+              <details class="rounded-xl border border-gray-100 bg-[#faf9f7] p-4">
+                <summary class="cursor-pointer font-semibold text-[#243447]">{question}</summary>
+                <p class="mt-3 text-sm leading-6 text-gray-600">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
 
       {ubicacionesPopulares.length > 0 && (
         <section class="mb-20">
